@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Word Lab</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <h1 class="logo">Word Lab</h1>
+
+      <nav class="nav">
+        <button class="navbtn active" data-view="searching">Search</button>
+        <button class="navbtn" data-view="analyzing">Analyze</button>
+        <button class="navbtn" data-view="remembering">Remember</button>
+      </nav>
+
+      <div class="sideTools">
+        <div class="sideToolsTitle">Cloud sync (auto)</div>
+        <div class="sideHint" id="syncStatus">Status: —</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="hamburger" id="hamburger">☰</button>
+        <div class="title" id="pageTitle">Search</div>
+        <a class="sheetlink" id="sheetLink" target="_blank" rel="noreferrer">Open Sheet</a>
+      </header>
+
+      <!-- Search -->
+      <section class="view" id="view-searching">
+        <div class="card">
+          <div class="row">
+            <h2>Categories</h2>
+            <button id="addCategoryBtn">+ Add</button>
+          </div>
+          <div class="tabs tabs-scroll" id="categoryTabs"></div>
+          <p class="muted smallnote">You can add / rename / delete categories.</p>
+        </div>
+
+        <div class="card">
+          <h2>Search</h2>
+          <label>Input</label>
+          <textarea id="inputText" rows="3" placeholder="Type a word / idiom / sentence&#10;Press Enter twice to search (Shift+Enter for newline)"></textarea>
+          <div class="row" style="margin-top:10px;">
+            <div class="muted" id="detectedType">Detected: —</div>
+            <button class="primary" id="searchBtn">Search</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Result</h2>
+          <p id="didYouMean" class="muted hidden"></p>
+
+          <div class="result">
+            <div id="ipaBlock" class="hidden">
+              <h3>Pronunciation (IPA)</h3>
+              <p id="outIPA">—</p>
+            </div>
+            <div>
+              <h3>Meaning / Explanation</h3>
+              <p id="outMeaning">—</p>
+            </div>
+            <div>
+              <h3>Example Usage</h3>
+              <p id="outExample">—</p>
+            </div>
+            <div>
+              <h3>Prefix & Suffix (only those already in the word)</h3>
+              <p id="outAffixes">—</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Analyze -->
+      <section class="view hidden" id="view-analyzing">
+        <div class="card">
+          <div class="row">
+            <h2>Analyze</h2>
+            <div class="muted smallnote">Multi-select categories supported</div>
+          </div>
+
+          <div class="innerCard">
+            <strong>Categories (multi-select)</strong>
+            <div id="analyzeCategories" class="tabs tabs-scroll" style="margin-top:8px;"></div>
+          </div>
+
+          <div class="innerCard">
+            <h3>Frequently searched words (Top 10)</h3>
+            <div id="repeatWords"></div>
+          </div>
+
+          <div class="grid2">
+            <div class="innerCard">
+              <h3>Prefix ranking (Top 3)</h3>
+              <div id="topPrefixes"></div>
+            </div>
+            <div class="innerCard">
+              <h3>Suffix ranking (Top 3)</h3>
+              <div id="topSuffixes"></div>
+            </div>
+          </div>
+
+          <div class="innerCard">
+            <h3>History list</h3>
+            <input id="historyFilter" class="input" placeholder="Filter (word / meaning)" />
+            <div class="history" id="historyList"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Details</h2>
+          <p class="muted">Click a history item to show details here.</p>
+          <div id="historyDetail"></div>
+        </div>
+      </section>
+
+      <!-- Remember -->
+      <section class="view hidden" id="view-remembering">
+        <div class="card">
+          <div class="row">
+            <h2>Remember (Random: question + answer)</h2>
+            <button id="startQuizBtn" class="primary">Start</button>
+          </div>
+          <div id="quizArea" class="quiz hidden">
+            <h3>Question (Meaning / Explanation)</h3>
+            <p id="quizQuestion">—</p>
+            <h3>Answer</h3>
+            <div class="answerbox" id="answerBox"></div>
+            <div class="row" style="margin-top:10px;">
+              <button id="nextQBtn" class="primary">Next</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
